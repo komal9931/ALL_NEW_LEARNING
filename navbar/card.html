@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shopping Gift Card</title>
+    <style>
+        body {
+            background: #f0f0f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f7cac9, #92a8d1);
+            width: 320px;
+            padding: 30px 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            color: #333;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            color: #4a3f55;
+        }
+
+        .title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #373737;
+        }
+
+        .value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin: 10px 0 20px 0;
+            color: #b43f3f;
+        }
+
+        .details {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .footer {
+            font-size: 0.8rem;
+            color: #777;
+            border-top: 1px solid #ccc;
+            padding-top: 12px;
+            text-align: center;
+        }
+
+        a.shop-link {
+            display: inline-block;
+            margin-top: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            color: #4a3f55;
+            border: 2px solid #4a3f55;
+            padding: 8px 20px;
+            border-radius: 30px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        a.shop-link:hover {
+            background-color: #4a3f55;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card" tabindex="0">
+        <div class="brand">Bella Boutique</div>
+        <div class="title">GIFT CARD</div>
+        <div class="value">$50</div>
+        <div class="details">
+            Use this gift card on anything in-store or online.<br />
+            Your style, your way.
+        </div>
+        <a href="#" class="shop-link" aria-label="Shop Bella Boutique">Shop Now</a>
+        <div class="footer">
+            Valid Until: 31 Dec 2025<br />
+            Non-transferable | Not redeemable for cash
+        </div>
+    </div>
+
+</body>
+
+</html>

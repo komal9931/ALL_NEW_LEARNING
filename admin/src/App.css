@@ -1,0 +1,196 @@
+/* App.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.app-container {
+  display: flex;
+  /* border: 2px solid red; */
+  flex-direction: column; /* Ensures header stays on top */
+  height: 100vh; /* Full height of the screen */
+}
+
+header {
+  background-color: #333; /* Header background color */
+  color: white;
+  padding: 10px 20px;
+  text-align: center;
+  flex-shrink: 0; /* Prevents header from shrinking */
+}
+
+.main-content {
+  display: flex;
+  height: calc(100% - 60px); /* Takes up remaining height after header */
+}
+
+.sidebar {
+  width: 250px;
+  background-color: #2c3e50; /* Sidebar background color */
+  color: white;
+  height: 100%; /* Sidebar takes up full height */
+  position: fixed; /* Keeps the sidebar fixed on the left */
+  top: 0;
+  left: 0;
+  padding-top: 20px;
+}
+
+.sidebar-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.sidebar-header h2 {
+  font-size: 24px;
+  color: #fff;
+}
+
+.sidebar-nav {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-item {
+  padding: 15px 20px;
+  border-bottom: 1px solid #34495e; /* Light border between items */
+}
+
+.sidebar-link {
+  text-decoration: none;
+  color: #ecf0f1; /* Light text color */
+  font-size: 18px;
+  display: block;
+}
+
+.sidebar-link:hover {
+  background-color: #34495e;
+  color: #fff;
+}
+
+.sidebar-item:hover {
+  background-color: #34495e; /* Highlight item on hover */
+}
+
+.content {
+  margin-left: 250px; /* Offset the content by the sidebar's width */
+  flex-grow: 1; /* Takes up remaining space */
+  padding: 20px;
+  overflow-y: auto; /* In case the content overflows */
+}
+/* Styling for Admin Form */
+/* Styling for Admin Form */
+/* form {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+div {
+  margin-bottom: 15px;
+}
+#productImage {
+  width: 30%;
+  height: 100px;
+  margin-bottom: 15px;
+}
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+input,
+select {
+  width: 70%;
+  padding: 10px;
+  margin-top: 5px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+button {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 10px 20px;
+  background-color: #4caf50;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #45a049;
+} */
+
+.container {
+  margin: 40px auto;
+  padding: 30px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="password"],
+input[type="submit"] {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  width: 100%;
+}
+
+input[type="submit"] {
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+input[type="submit"]:hover {
+  background-color: #0056b3;
+}
+
+p {
+  margin: 0;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  transform: scale(1.1);
+  margin-right: 5px;
+  cursor: pointer;
+}
+
+label {
+  font-weight: 500;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.datalist {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 90%;
+    padding: 20px;
+  }
+}

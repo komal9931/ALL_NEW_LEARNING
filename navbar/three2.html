@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Tunnel</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100%;
+            background: black;
+            font-family: sans-serif;
+            color: white;
+        }
+
+        #overlay {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            z-index: 10;
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
+
+    <!-- Import Map -->
+    <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+
+<body>
+    <div id="overlay">
+        <h1>Neon Tunnel</h1>
+    </div>
+
+    <script type="module">
+        import * as THREE from 'three';
+
+        let scene, camera, renderer, stars;
+        let starPositions = [];
+
+        const starCount = 1000;
+        const tunnelRadius = 5;
+
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 0;
+
+        renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        const geometry = new THREE.BufferGeometry();
+
+        for (let i = 0; i < starCount; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const radius = tunnelRadius * Math.sqrt(Math.random());
+            const x = Math.cos(angle) * radius;
+            const y = Math.sin(angle) * radius;
+            const z = Math.random() * -100;
+            starPositions.push(x, y, z);
+        }
+
+        geometry.setAttribute('position', new THREE.Float32BufferAttribute(starPositions, 3));
+
+        const material = new THREE.PointsMaterial({
+            color: 0x00ffff,
+            size: 0.1,
+            transparent: true,
+            opacity: 0.9
+        });
+
+        stars = new THREE.Points(geometry, material);
+        scene.add(stars);
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const positions = stars.geometry.attributes.position.array;
+            for (let i = 0; i < starCount * 3; i += 3) {
+                positions[i + 2] += 0.5; // move z forward
+
+                if (positions[i + 2] > 5) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const radius = tunnelRadius * Math.sqrt(Math.random());
+                    positions[i] = Math.cos(angle) * radius;
+                    positions[i + 1] = Math.sin(angle) * radius;
+                    positions[i + 2] = -100;
+                }
+            }
+
+            stars.geometry.attributes.position.needsUpdate = true;
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+
+</html>

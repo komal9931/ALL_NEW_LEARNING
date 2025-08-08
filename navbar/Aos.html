@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Glassmorphism UI with AOS</title>
+
+    <!-- AOS CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding-top: 90px;
+            position: relative;
+        }
+
+        /* Navbar */
+        .glass-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+        }
+
+        .glass-navbar h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .glass-navbar nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .glass-navbar nav a:hover {
+            color: #ddd;
+        }
+
+        section {
+            padding: 60px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .glass-banner,
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            border-radius: 20px;
+            margin-bottom: 60px;
+            padding: 40px;
+            text-align: center;
+            width: 90%;
+            max-width: 900px;
+        }
+
+        .glass-card {
+            max-width: 320px;
+            padding: 30px;
+        }
+
+        .glass-card button {
+            margin-top: 20px;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .glass-card button:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .spacer {
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: #eee;
+        }
+
+        #toTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(6px);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        #toTopBtn:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="glass-navbar">
+        <h2>MyGlassUI</h2>
+        <nav>
+            <a href="#banner">Home</a>
+            <a href="#card">Card</a>
+            <a href="#extra">More</a>
+        </nav>
+    </header>
+
+    <!-- Banner Section -->
+    <section id="banner">
+        <div class="glass-banner" data-aos="fade-up">
+            <h1>Welcome to Glassmorphism</h1>
+            <p>This banner fades in as you scroll down.</p>
+        </div>
+    </section>
+
+    <!-- Card Section -->
+    <section id="card">
+        <div class="glass-card" data-aos="zoom-in">
+            <h2>Animated Card</h2>
+            <p>This card zooms into view when visible.</p>
+            <button>Explore</button>
+        </div>
+    </section>
+
+    <!-- Scroll Content -->
+    <section id="extra">
+        <div class="spacer" data-aos="fade-left">Scroll content here...</div>
+        <div class="spacer" data-aos="fade-right">More scroll content...</div>
+        <div class="spacer" data-aos="fade-up">Almost there!</div>
+    </section>
+
+    <!-- Footer -->
+    <footer data-aos="fade-up">
+        &copy; 2025 MyGlassUI. All rights reserved.
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="toTopBtn" onclick="scrollToTop()">↑</button>
+
+    <!-- AOS & Scroll Button Script -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+        });
+
+        window.onscroll = function () {
+            const btn = document.getElementById("toTopBtn");
+            btn.style.display = (document.documentElement.scrollTop > 300) ? "block" : "none";
+        };
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script>
+
+</body>
+
+</html>

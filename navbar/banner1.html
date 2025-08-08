@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Banner with Prev/Next Icons</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .banner {
+            display: flex;
+            align-items: center;
+            max-width: 900px;
+            margin: 40px auto;
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 10px;
+            gap: 20px;
+        }
+
+        /* Container for image + arrows */
+        .image-container {
+            position: relative;
+            width: 40%;
+            max-width: 350px;
+        }
+
+        .image-container img {
+            width: 100%;
+            border-radius: 10px;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Prev/Next icons */
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            font-size: 24px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.3s;
+        }
+
+        .arrow:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .arrow.prev {
+            left: 10px;
+        }
+
+        .arrow.next {
+            right: 10px;
+        }
+
+        .banner-content {
+            flex: 1;
+        }
+
+        .banner-content h1 {
+            margin-top: 0;
+            font-size: 2rem;
+        }
+
+        .banner-content p {
+            font-size: 1.1rem;
+            color: #444;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .image-container {
+                width: 80%;
+                max-width: none;
+                margin-bottom: 20px;
+            }
+
+            .arrow.prev {
+                left: 5px;
+            }
+
+            .arrow.next {
+                right: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="banner">
+        <div class="image-container">
+            <div class="arrow prev" aria-label="Previous">&#10094;</div>
+            <img src="https://images.unsplash.com/photo-1549298916-f52d724204b4?q=80&w=2013&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt="Banner Image" />
+            <div class="arrow next" aria-label="Next">&#10095;</div>
+        </div>
+        <div class="banner-content">
+            <h1>Banner Title Here</h1>
+            <p>This is some descriptive text on the right side of the banner next to the image with navigation arrows on
+                the left and right of the image.</p>
+        </div>
+    </div>
+
+</body>
+
+</html>

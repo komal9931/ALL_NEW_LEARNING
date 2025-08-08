@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Glassmorphism Scroll</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding-top: 90px;
+        }
+
+        /* Navbar */
+        .glass-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+        }
+
+        .glass-navbar h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .glass-navbar nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .glass-navbar nav a:hover {
+            color: #ddd;
+        }
+
+        section {
+            padding: 60px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        /* Banner */
+        .glass-banner {
+            width: 90%;
+            max-width: 900px;
+            padding: 40px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .glass-banner h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .glass-banner p {
+            font-size: 1.2rem;
+        }
+
+        /* Card */
+        .glass-card {
+            width: 320px;
+            padding: 30px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .glass-card h2 {
+            margin-top: 0;
+        }
+
+        .glass-card p {
+            font-size: 1rem;
+        }
+
+        .glass-card button {
+            margin-top: 20px;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .glass-card button:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Spacer for scroll */
+        .spacer {
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .glass-navbar {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px;
+            }
+
+            .glass-navbar nav a {
+                margin-left: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="glass-navbar">
+        <h2>MyGlassUI</h2>
+        <nav>
+            <a href="#banner">Home</a>
+            <a href="#card">Card</a>
+            <a href="#extra">More</a>
+        </nav>
+    </header>
+
+    <!-- Banner Section -->
+    <section id="banner">
+        <div class="glass-banner">
+            <h1>Welcome to Glassmorphism</h1>
+            <p>This is a smooth, scrollable UI with a beautiful frosted-glass effect.</p>
+        </div>
+    </section>
+
+    <!-- Card Section -->
+    <section id="card">
+        <div class="glass-card">
+            <h2>Info Card</h2>
+            <p>Hover over the button to see the interactive glass effect in action.</p>
+            <button>Explore</button>
+        </div>
+    </section>
+
+    <!-- Extra Scroll Content -->
+    <section id="extra">
+        <div class="spacer">Scroll content here...</div>
+        <div class="spacer">Keep scrolling down...</div>
+        <div class="spacer">Almost there!</div>
+    </section>
+
+</body>
+
+</html>

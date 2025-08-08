@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Neon Glassmorphism UI</title>
+
+    <!-- AOS CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #000428, #004e92);
+            color: #fff;
+            padding-top: 80px;
+        }
+
+        /* Navbar */
+        .glass-navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        .glass-navbar h2 {
+            font-size: 1.6rem;
+        }
+
+        .glass-navbar nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .glass-navbar nav a:hover {
+            color: #00f2fe;
+        }
+
+        section {
+            padding: 60px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.3), 0 0 40px rgba(255, 0, 255, 0.2);
+            padding: 40px;
+            text-align: center;
+            max-width: 320px;
+            margin-bottom: 40px;
+            transition: transform 0.3s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.5), 0 0 50px rgba(255, 0, 255, 0.4);
+        }
+
+        .glass-card h2 {
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+
+        .glass-card button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(to right, #00f2fe, #4facfe);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .glass-card button:hover {
+            background: linear-gradient(to right, #43e97b, #38f9d7);
+        }
+
+        .spacer {
+            height: 500px;
+            font-size: 1.4rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #toTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: none;
+            background: rgba(0, 242, 254, 0.6);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        #toTopBtn:hover {
+            background: rgba(0, 242, 254, 0.9);
+        }
+
+        .glass-card.frosted {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
+            color: #000;
+        }
+
+        .glass-card.neon {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.3), 0 0 40px rgba(255, 0, 255, 0.2);
+        }
+
+        .glass-card.dark-glass {
+            background: rgba(10, 10, 10, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="glass-navbar">
+        <h2>NeonGlassUI</h2>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#scroll">Scroll</a>
+        </nav>
+    </header>
+
+    <!-- Glass Card Section -->
+    <section id="home">
+        <div class="glass-card" data-aos="fade-up">
+            <h2>Glowing Glass Card</h2>
+            <p>This is a neon glassmorphism card with a vibrant glow and blur.</p>
+            <button>Get Started</button>
+        </div>
+    </section>
+
+    <!-- Extra Spacer for Scroll -->
+    <section id="features">
+        <div class="glass-card" data-aos="zoom-in">
+            <h2>More Features</h2>
+            <p>Each card can animate with a different AOS effect.</p>
+            <button>Learn More</button>
+        </div>
+    </section>
+
+    <!-- Glass Card Section -->
+    <section id="home" style="flex-wrap: wrap; gap: 40px; flex-direction: row;">
+
+        <!-- 🌫️ Frosted Glass -->
+        <div class="glass-card frosted" data-aos="fade-up">
+            <h2>Frosted Card</h2>
+            <p>Soft blur, soft colors, subtle gradient and clean look.</p>
+            <button>Try It</button>
+        </div>
+
+        <!-- 🌈 Neon Glow (already shown earlier) -->
+        <div class="glass-card neon" data-aos="zoom-in">
+            <h2>Neon Glass</h2>
+            <p>Bright glow edges and deeper blur. Eye-catching style!</p>
+            <button>Explore</button>
+        </div>
+
+        <!-- 🌚 Dark Glass -->
+        <div class="glass-card dark-glass" data-aos="fade-left">
+            <h2>Dark Glass</h2>
+            <p>Dark theme panel with sleek frosted transparency.</p>
+            <button>Dark Mode</button>
+        </div>
+
+    </section>
+
+
+    <section id="scroll">
+        <div class="spacer" data-aos="fade-left">Scroll section 1</div>
+        <div class="spacer" data-aos="fade-right">Scroll section 2</div>
+        <div class="spacer" data-aos="fade-up">Scroll section 3</div>
+    </section>
+
+    <!-- Footer -->
+    <footer data-aos="fade-up">
+        &copy; 2025 NeonGlassUI. All rights reserved.
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="toTopBtn" onclick="scrollToTop()">↑</button>
+
+    <!-- AOS Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        window.onscroll = function () {
+            const btn = document.getElementById("toTopBtn");
+            btn.style.display = (document.documentElement.scrollTop > 300) ? "block" : "none";
+        };
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script>
+
+</body>
+
+</html>

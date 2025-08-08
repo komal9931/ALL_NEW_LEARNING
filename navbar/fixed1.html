@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fixed Navbar with Scroll to Top</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding-top: 60px;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #333;
+            color: white;
+            padding: 15px 20px;
+            z-index: 1000;
+        }
+
+        .navbar a {
+            color: white;
+            margin-right: 20px;
+            text-decoration: none;
+        }
+
+        .content {
+            padding: 20px;
+            min-height: 1500px;
+            /* simulate long content */
+            background: linear-gradient(#f0f0f0, #ccc);
+        }
+
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        #backToTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: none;
+            padding: 12px 16px;
+            font-size: 16px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            transition: opacity 0.3s;
+        }
+
+        #backToTopBtn:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </div>
+
+    <div class="content">
+        <h1>Scroll Down</h1>
+        <p>Keep scrolling to reach the footer and see the "Back to Top" button appear.</p>
+        <!-- Add more content if needed -->
+    </div>
+
+    <footer id="footer">
+        <p>This is the footer area.</p>
+    </footer>
+
+    <button id="backToTopBtn" onclick="scrollToTop()">↑ Top</button>
+
+    <script>
+        const backToTopBtn = document.getElementById("backToTopBtn");
+        const footer = document.getElementById("footer");
+
+        window.addEventListener("scroll", () => {
+            const footerPosition = footer.getBoundingClientRect().top;
+            const windowHeight = window.innerHeight;
+
+            if (footerPosition < windowHeight) {
+                backToTopBtn.style.display = "block";
+            } else {
+                backToTopBtn.style.display = "none";
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script>
+
+</body>
+
+</html>

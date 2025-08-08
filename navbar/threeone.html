@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wavy Grid Effect</title>
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100%;
+            background: #000814;
+            font-family: sans-serif;
+        }
+
+        #overlay {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            color: white;
+            z-index: 10;
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
+
+    <!-- Import Map -->
+    <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+    <div id="overlay">
+        <h1>Wavy Grid</h1>
+    </div>
+
+    <script type="module">
+        import * as THREE from 'three';
+
+        let scene, camera, renderer, geometry, material, mesh;
+        const waveSpeed = 0.02;
+        const waveHeight = 0.4;
+
+        const gridSize = 100;
+        const separation = 0.3;
+
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 10, 20);
+        camera.lookAt(0, 0, 0);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        geometry = new THREE.BufferGeometry();
+        const positions = [];
+
+        for (let x = 0; x < gridSize; x++) {
+            for (let z = 0; z < gridSize; z++) {
+                positions.push(
+                    (x - gridSize / 2) * separation,
+                    0,
+                    (z - gridSize / 2) * separation
+                );
+            }
+        }
+
+        const positionAttribute = new THREE.Float32BufferAttribute(positions, 3);
+        geometry.setAttribute('position', positionAttribute);
+
+        material = new THREE.PointsMaterial({ color: 0x00ccff, size: 0.05 });
+        mesh = new THREE.Points(geometry, material);
+        scene.add(mesh);
+
+        let clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const time = clock.getElapsedTime();
+            const pos = mesh.geometry.attributes.position;
+
+            for (let i = 0; i < pos.count; i++) {
+                const x = pos.getX(i);
+                const z = pos.getZ(i);
+                const y = Math.sin((x + time) * 0.5) * waveHeight + Math.cos((z + time) * 0.5) * waveHeight;
+                pos.setY(i, y);
+            }
+
+            pos.needsUpdate = true;
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+
+</html>

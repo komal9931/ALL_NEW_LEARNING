@@ -1,0 +1,13 @@
+<%- include("header") %>
+
+<form action="/submit" method="POST">
+    <p>
+        <input type="text" placeholder="Enter your product name" name="productName" required>
+    </p>
+    <p>
+        <input type="text" name="description" placeholder="Enter description" required>
+    </p>
+    <input type="submit" value="Submit">
+</form>
+
+<%- include("footer") %>

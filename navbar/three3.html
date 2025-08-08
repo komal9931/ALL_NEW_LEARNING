@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Tunnel Landing</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100%;
+            background: black;
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 10;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #ffffffcc;
+        }
+
+        .overlay h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            color: #00ffff;
+        }
+
+        .overlay p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-btn {
+            background: #00ffff;
+            color: black;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background: #00bbbb;
+        }
+    </style>
+
+    <!-- Import Map -->
+    <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+    <div class="overlay">
+        <h1>Welcome to the Vortex</h1>
+        <p>Explore the digital dimension</p>
+        <button class="cta-btn" onclick="alert('Let\'s go!')">Enter</button>
+    </div>
+
+    <script type="module">
+        import * as THREE from 'three';
+
+        let scene, camera, renderer, stars;
+        const starCount = 1500;
+        const tunnelRadius = 6;
+
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 0;
+
+        renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        const geometry = new THREE.BufferGeometry();
+        const positions = [];
+        const colors = [];
+
+        const colorStart = new THREE.Color(0x00ffff); // Cyan
+        const colorEnd = new THREE.Color(0xff00ff); // Magenta
+
+        for (let i = 0; i < starCount; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const radius = tunnelRadius * Math.sqrt(Math.random());
+            const x = Math.cos(angle) * radius;
+            const y = Math.sin(angle) * radius;
+            const z = Math.random() * -100;
+
+            positions.push(x, y, z);
+
+            const lerp = i / starCount;
+            const color = colorStart.clone().lerp(colorEnd, lerp);
+            colors.push(color.r, color.g, color.b);
+        }
+
+        geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+
+        const material = new THREE.PointsMaterial({
+            size: 0.1,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.9
+        });
+
+        stars = new THREE.Points(geometry, material);
+        scene.add(stars);
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const pos = stars.geometry.attributes.position.array;
+            for (let i = 0; i < pos.length; i += 3) {
+                pos[i + 2] += 0.6;
+                if (pos[i + 2] > 5) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const radius = tunnelRadius * Math.sqrt(Math.random());
+                    pos[i] = Math.cos(angle) * radius;
+                    pos[i + 1] = Math.sin(angle) * radius;
+                    pos[i + 2] = -100;
+                }
+            }
+
+            stars.geometry.attributes.position.needsUpdate = true;
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+
+</html>
